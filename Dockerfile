@@ -1,4 +1,4 @@
-FROM mariadb:10.8
+FROM mariadb:11.4
 
 COPY src/init.sql /docker-entrypoint-initdb.d/init.sql
 
