@@ -1,0 +1,30 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "DTBlock CEAMSA MariaDB - Esquema de registro opcua_data",
+  "type": "object",
+  "required": ["node_id", "value"],
+  "properties": {
+    "id": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "node_id": {
+      "type": "string",
+      "maxLength": 255
+    },
+    "value": {
+      "type": ["number", "null"]
+    },
+    "status_code": {
+      "type": ["integer", "null"]
+    },
+    "quality": {
+      "type": ["string", "null"],
+      "maxLength": 50
+    }
+  }
+}

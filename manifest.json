@@ -1,9 +1,14 @@
 {
   "blockId": "platgdia-ceamsa/mariadb:1.0.0",
   "name": "PlatGDIA CEAMSA MariaDB",
-  "description": "Base de datos MariaDB con esquema inicial para datos OPC UA, predicciones y alarmas de dosificación de ácido.",
+  "description": "Base de datos MariaDB con esquema inicial para datos OPC UA, predicciones, prescripciones y alarmas de proceso CEAMSA.",
   "category": "BD",
-  "tags": ["mariadb", "sql", "opcua", "ceamsa"],
+  "tags": [
+    "mariadb",
+    "sql",
+    "opcua",
+    "ceamsa"
+  ],
   "inputs": [],
   "outputs": [
     {
@@ -22,9 +27,21 @@
   "image": "platgdia-ceamsa/mariadb:1.0.0",
   "language": "sql",
   "env": [
-    {"name": "MARIADB_ROOT_PASSWORD", "required": true},
-    {"name": "MARIADB_DATABASE",      "required": true},
-    {"name": "MARIADB_USER",          "required": true},
-    {"name": "MARIADB_PASSWORD",      "required": true}
+    {
+      "name": "MARIADB_ROOT_PASSWORD",
+      "required": true
+    },
+    {
+      "name": "MARIADB_DATABASE",
+      "required": true
+    },
+    {
+      "name": "MARIADB_USER",
+      "required": true
+    },
+    {
+      "name": "MARIADB_PASSWORD",
+      "required": true
+    }
   ]
 }
