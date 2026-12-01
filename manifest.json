@@ -1,0 +1,30 @@
+{
+  "blockId": "platgdia-ceamsa/mariadb:1.0.0",
+  "name": "PlatGDIA CEAMSA MariaDB",
+  "description": "Base de datos MariaDB con esquema inicial para datos OPC UA, predicciones y alarmas de dosificación de ácido.",
+  "category": "BD",
+  "tags": ["mariadb", "sql", "opcua", "ceamsa"],
+  "inputs": [],
+  "outputs": [
+    {
+      "name": "db_connection",
+      "type": "mysql",
+      "description": "Conexión MySQL/MariaDB en puerto 3306"
+    }
+  ],
+  "ports": [
+    {
+      "name": "mysql",
+      "port": 3306,
+      "protocol": "TCP"
+    }
+  ],
+  "image": "platgdia-ceamsa/mariadb:1.0.0",
+  "language": "sql",
+  "env": [
+    {"name": "MARIADB_ROOT_PASSWORD", "required": true},
+    {"name": "MARIADB_DATABASE",      "required": true},
+    {"name": "MARIADB_USER",          "required": true},
+    {"name": "MARIADB_PASSWORD",      "required": true}
+  ]
+}
