@@ -1,5 +1,5 @@
 #!/bin/bash
-IMAGE="ceamsa/mariadb:1.0.0"
+IMAGE="ceamsa/mariadb:1.0.1"
 CONTAINER="ceamsa-mariadb-smoke"
 
 docker run -d --name $CONTAINER \

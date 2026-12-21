@@ -1,0 +1,73 @@
+{
+    "schema_version":  "1.1",
+    "id":  "ceamsa.mariadb",
+    "nombre":  "CEAMSA MariaDB",
+    "version":  "1.0.1",
+    "socio":  "CEAMSA",
+    "estado":  "en_desarrollo",
+    "descripcion":  "Base de datos relacional MariaDB 11.4 inicializada con el esquema de tablas de series temporales, predicciones y alarmas de proceso de CEAMSA.",
+    "categoria":  "Bases de datos",
+    "etiquetas":  [
+                      "mariadb",
+                      "sql",
+                      "series-temporales",
+                      "ceamsa"
+                  ],
+    "repositorio":  "docker.io/sarcaceamsa/platgdia-ceamsa-mariadb:1.0.1",
+    "configuracion":  [
+                          {
+                              "nombre":  "MARIADB_ROOT_PASSWORD",
+                              "tipo":  "String",
+                              "valor_por_defecto":  null,
+                              "obligatoria":  true,
+                              "secreto":  true,
+                              "descripcion":  "Contraseña del usuario root de MariaDB."
+                          },
+                          {
+                              "nombre":  "MARIADB_DATABASE",
+                              "tipo":  "String",
+                              "valor_por_defecto":  "platgdia_ceamsa",
+                              "obligatoria":  false,
+                              "descripcion":  "Nombre de la base de datos inicializada al arrancar."
+                          },
+                          {
+                              "nombre":  "MARIADB_USER",
+                              "tipo":  "String",
+                              "valor_por_defecto":  "ceamsa_user",
+                              "obligatoria":  false,
+                              "descripcion":  "Usuario de aplicación para acceso a la base de datos."
+                          },
+                          {
+                              "nombre":  "MARIADB_PASSWORD",
+                              "tipo":  "String",
+                              "valor_por_defecto":  null,
+                              "obligatoria":  true,
+                              "secreto":  true,
+                              "descripcion":  "Contraseña del usuario de aplicación."
+                          }
+                      ],
+    "interfaces":  [
+                       {
+                           "id":  "I1",
+                           "tipo":  "Salida",
+                           "medio":  "red",
+                           "protocolo":  "MySQL/MariaDB TCP",
+                           "puerto":  3306,
+                           "canal":  "platgdia_ceamsa",
+                           "payload":  {
+                                           "descripcion":  "Conexión SQL a las tablas opcua_data, predicted_data, prescripted_data y acid_alarms.",
+                                           "ejemplo":  {
+                                                           "timestamp":  "2026-12-01T10:00:00Z",
+                                                           "tag":  "3_TT075_Temperatura_Agua_Dispersión_Cáscara_ºC",
+                                                           "value":  74.985
+                                                       }
+                                       }
+                       }
+                   ],
+    "dependencias":  [
+
+                     ],
+    "documentacion":  "README.md",
+    "licencia":  "Propietaria",
+    "contacto":  "acomesana@ceamsa.com"
+}
